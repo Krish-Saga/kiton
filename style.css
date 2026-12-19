@@ -1,0 +1,54 @@
+@font-face {
+    font-family: "aspfont";
+    src: url(/aseprite.otf) format("opentype");
+    font-weight: normal;
+    font-style: normal;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    -webkit-font-smoothing: none;
+    -moz-osx-font-smoothing: grayscale;
+    font-smooth: never;
+}
+body {
+    font-family: "aspfont";
+    font-variant-ligatures: none;
+    font-kerning: none;
+    text-rendering: optimizeSpeed;
+}
+li:hover {
+}
+ul {
+    list-style-type: none;
+    display: flex;
+    align-items: center;
+}
+#main-nav button {
+    font-family: inherit;
+    font-size: 0.9rem;
+    background: transparent;
+    border: none;
+    font-weight: 400;
+    color: #000000;
+    padding: 0.3rem 0.6rem;
+    cursor: pointer;
+    user-select: none;
+}
+#main-nav button:hover,
+#main-nav button:focus-visible {
+    outline: none;
+    background-color: #fff0c2;
+}
+#main-nav button[aria-expanded="true"],
+#main-nav button:active {
+    background-color: #7d929e;
+    color: #ffffff;
+}
+#main-nav {
+    border: 2px solid black;
+    background-color: #d2c9c0;
+    padding-bottom: 20px;
+}
