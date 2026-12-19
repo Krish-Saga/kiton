@@ -13,18 +13,31 @@
     -moz-osx-font-smoothing: grayscale;
     font-smooth: never;
 }
+
 body {
+    height: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     font-family: "aspfont";
     font-variant-ligatures: none;
     font-kerning: none;
     text-rendering: optimizeSpeed;
 }
-li:hover {
+header {
+    flex-shrink: 0;
 }
 ul {
     list-style-type: none;
     display: flex;
     align-items: center;
+}
+main {
+    background-color: #7d929e;
+    flex: 1;
+    width: 100vw;
+    min-height: 0;
+    display: flex;
 }
 #main-nav button {
     font-family: inherit;
@@ -42,13 +55,76 @@ ul {
     outline: none;
     background-color: #fff0c2;
 }
-#main-nav button[aria-expanded="true"],
 #main-nav button:active {
     background-color: #7d929e;
     color: #ffffff;
 }
 #main-nav {
-    border: 2px solid black;
+    height: 26px;
     background-color: #d2c9c0;
-    padding-bottom: 20px;
+    display: flex;
+}
+.tabWindow {
+    background-color: #d2c9c0;
+    border-bottom: 2px solid black;
+    display: flex;
+    align-items: flex-end;
+    padding-left: 5px;
+}
+.tab {
+    height: 25px;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0 8px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    background-color: #c6c6c6;
+    color: #000000;
+    border: 2px solid black;
+    border-bottom: none;
+    cursor: pointer;
+}
+.tab.active {
+    position: relative;
+    z-index: 1;
+    background-color: #7d929e;
+    color: white;
+    border-radius: 7px 7px 0 0;
+    border-bottom: 2px solid #7d929e;
+    margin-bottom: -2px;
+}
+.tab-icon {
+    width: 0.7rem;
+    height: 1rem;
+    image-rendering: pixelated;
+}
+.close-tab {
+    border: none;
+    height: 1rem;
+    image-rendering: pixelated;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    padding: 0 3px;
+    margin-left: 32px;
+}
+.close-tab:hover {
+    background-color: #a4b4bc;
+}
+.workspace {
+    font-size: 12px;
+    margin: 0.7rem;
+    border: 2px solid black;
+    width: 100%;
+}
+#main-head {
+    border: 2px solid black;
+    height: 20%;
+    align-items: center;
+    display: flex;
+}
+#logo {
+    width: 4.5rem;
+    height: 4.5rem;
 }
