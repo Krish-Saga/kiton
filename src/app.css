@@ -72,3 +72,33 @@
     flex-direction: column;
     gap: 12px;
 }
+.color-mode {
+    height: 60px;
+    display: flex;
+    gap: 1px;
+}
+.color-mode span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 12px;
+    border: 2px solid black;
+    background-color: #c6c6c6;
+    padding: 6px;
+    border-radius: 4px;
+    box-shadow:
+        inset 0 0 0 2px #ffffff,
+        0 2px 0 #7c7c7c;
+    image-rendering: pixelated;
+}
+.color-images {
+    height: 80%;
+}
+.index-mode {
+    transform: scale(0.5);
+}
+.color-mode-active {
+    background-color: #ffffff;
+}
