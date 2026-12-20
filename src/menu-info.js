@@ -1,4 +1,4 @@
-const menus = {
+export const menus = {
     file: [
         { label: "New...", shortcut: "Ctrl+N", action: "new" },
         { label: "Open...", shortcut: "Ctrl+O", action: "open" },
@@ -53,5 +53,5 @@ const menus = {
         { label: "Keyboard Shortcuts...", shortcut: "Ctrl+Alt+Shift+K" },
         { label: "Prefrences...", shortcut: "Ctrl+K" },
     ],
-    // Will add more menus options later ahhhh man
+    // Will add more menu options later ahhhh man
 };
