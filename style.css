@@ -202,17 +202,30 @@ main {
     color: #655561;
 }
 .info-box {
-    border: 2px inset black;
+    border: 2px solid black;
     height: 200px;
     background-color: white;
-    outline: 2px inset black;
+    border-radius: 4px;
+
+    box-shadow:
+        inset 0 2px 0 #d3cbbe,
+        0 -2px 0 #958174,
+        2px 0 0 #adcade,
+        -2px 0 #adcade,
+        0 2px 0 #adcade;
 }
 
 .info-box-right {
-    border: 2px inset black;
+    border-radius: 4px;
+    box-shadow:
+        inset 0 2px 0 #d3cbbe,
+        0 -2px 0 #958174,
+        2px 0 0 #adcade,
+        -2px 0 #adcade,
+        0 2px 0 #adcade;
+    border: 2px solid black;
     height: 435px;
     background-color: white;
-    outline: 2px inset black;
 }
 .info-title {
     padding: 10px;

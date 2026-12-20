@@ -71,70 +71,70 @@
 				</div>
 			</div>
 		</main>
-		<footer>
-			<div class="windowframe">
-				<div class="window-header">
-					<p>New Sprite</p>
-					<button type="button" class="window-button">
-						<img src="/close.png" alt="close-png">
-					</button>
+		<dialog class="windowframe" id="newFileDialog">
+			<div class="window-header">
+				<p>New Sprite</p>
+				<button type="button" id="window-button">
+					<img src="/close.png" alt="close-png">
+				</button>
+			</div>
+			<div class="window-body">
+
+				<fieldset class="option-group">
+					<legend>Size:</legend>
+					<div class="size-option">
+						<label>
+							Width:
+							<input type="number"
+							       placeholder="px"
+							>
+						</label>
+						<label>
+							Height:
+							<input type="number"
+							       placeholder="px"
+							>
+						</label>
+					</div>
+				</fieldset>
+				<fieldset class="option-group">
+					<legend>Color Mode:</legend>
+					<div class="window-mode">
+						<span>RGBA
+							<img src="/wheel.png" class="color-images" alt="wheel-png"></span>
+						<span>Grayscale
+							<img src="/grayscale.png" class="color-images" alt="wheel-png"></span>
+						<span class="color-mode-active">Indexed
+							<img src="/indexed.png" class="color-images  index-mode" alt="wheel-png"></span>
+					</div>
+				</fieldset>
+
+				<fieldset class="option-group">
+					<legend>Background:</legend>
+
+					<div class="window-mode">
+						<span class="back-mode-active">Transparent
+							<img src="/transparent.png" class="color-images" alt="wheel-png"></span>
+						<span>White
+							<img src="/white.png" class="color-images" alt="wheel-png"></span>
+						<span>Black
+							<img src="/black.png" class="color-images  " alt="wheel-png"></span>
+					</div>
+				</fieldset>
+				<label class="advanced-toggle">
+					<input type="checkbox" id="advance-file-option" checked>
+					Advanced Options
+				</label>
+				<div id="advanced-section">
+					<p>Pixel Aspect Ratio:</p>
 				</div>
-				<div class="window-body">
-
-					<fieldset class="option-group">
-						<legend>Size:</legend>
-						<div class="size-option">
-							<label>
-								Width:
-								<input type="number"
-								       placeholder="px"
-								>
-							</label>
-							<label>
-								Height:
-								<input type="number"
-								       placeholder="px"
-								>
-							</label>
-						</div>
-					</fieldset>
-					<fieldset class="option-group">
-						<legend>Color Mode:</legend>
-						<div class="window-mode">
-							<span>RGBA
-								<img src="/wheel.png" class="color-images" alt="wheel-png"></span>
-							<span>Grayscale
-								<img src="/grayscale.png" class="color-images" alt="wheel-png"></span>
-							<span class="color-mode-active">Indexed
-								<img src="/indexed.png" class="color-images  index-mode" alt="wheel-png"></span>
-						</div>
-					</fieldset>
-
-					<fieldset class="option-group">
-						<legend>Background:</legend>
-
-						<div class="window-mode">
-							<span class="back-mode-active">Transparent
-								<img src="/transparent.png" class="color-images" alt="wheel-png"></span>
-							<span>White
-								<img src="/white.png" class="color-images" alt="wheel-png"></span>
-							<span>Black
-								<img src="/black.png" class="color-images  " alt="wheel-png"></span>
-						</div>
-					</fieldset>
-					<label class="advanced-toggle">
-						<input type="checkbox" id="advance-file-option" checked>
-						Advanced Options
-					</label>
-					<div id="advanced-section">
-						<p>Pixel Aspect Ratio:</p>
-					</div>
-					<div id="final-buttons">
-						<button type="button" class="end-buttons"><u>O</u>K</button>
-						<button type="button" class="end-buttons"><u>C</u>ancle</button>
-					</div>
+				<div id="final-buttons">
+					<button type="button" class="end-buttons"><u>O</u>K</button>
+					<button type="button" class="end-buttons" id="cancelBtn"><u>C</u>ancel</button>
 				</div>
 			</div>
+		</dialog>
+		<footer>
 		</footer>
 		<script src="/src/app.js" type="module"></script>
 	</body>
