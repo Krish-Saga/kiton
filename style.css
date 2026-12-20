@@ -113,11 +113,16 @@ main {
     background-color: #a4b4bc;
 }
 .workspace {
+    display: flex;
+    flex-direction: column;
     font-size: 15px;
     margin: 0.7rem;
     width: 100%;
 }
 #main-head {
+    height: 13%;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
     width: 20%;
     align-items: center;
     display: flex;
@@ -131,6 +136,7 @@ main {
     width: 1;
 }
 .createButton {
+    white-space: nowrap;
     display: block;
     font-family: inherit;
     color: #655561;
@@ -177,4 +183,36 @@ main {
     100% {
         transform: scale(1, 1);
     }
+}
+#main-body {
+    flex: 1;
+    display: flex;
+    gap: 20px;
+}
+#main-left,
+#main-right {
+    padding: 10px;
+    height: 100%;
+    width: 50%;
+
+    font-size: 12px;
+    font-weight: 200;
+    font-family: inherit;
+    color: #655561;
+}
+.info-box {
+    border: 2px inset black;
+    height: 200px;
+    background-color: white;
+    outline: 2px inset black;
+}
+
+.info-box-right {
+    border: 2px inset black;
+    height: 435px;
+    background-color: white;
+    outline: 2px inset black;
+}
+.info-title {
+    padding: 10px;
 }
