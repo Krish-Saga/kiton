@@ -6,6 +6,8 @@
 		<meta name="description" content="">
 		<title></title>
 		<link rel="stylesheet" href="style.css">
+
+		<link rel="stylesheet" href="src/app.css">
 	</head>
 	<body>
 		<header>
@@ -49,7 +51,7 @@
 				<div id="main-head">
 					<img id="logo" src="/logo.png" alt="logo-png">
 					<div class="createAction">
-						<button type="button" class="createButton">New File...</button>
+						<button type="button" class="createButton" id="newFile">New File...</button>
 						<button type="button" class="createButton">Open File...</button>
 						<button type="button" class="createButton">Recover Files...</button>
 					</div>
@@ -70,6 +72,40 @@
 			</div>
 		</main>
 		<footer>
+			<div class="windowframe">
+				<div class="window-header">
+					<p>New Sprite</p>
+					<span class="window-buttons">
+					</span>
+				</div>
+				<div class="window-body">
+
+					<fieldset class="option-group">
+						<legend>Size:</legend>
+						<div class="size-option">
+							<label>
+								Width:
+								<input type="number"
+								       placeholder="px"
+								>
+							</label>
+							<label>
+								Height:
+								<input type="number"
+								       placeholder="px"
+								>
+							</label>
+						</div>
+					</fieldset>
+					<fieldset class="option-group">
+						<legend>Color Mode:</legend>
+					</fieldset>
+
+					<fieldset class="option-group">
+						<legend>Background:</legend>
+					</fieldset>
+				</div>
+			</div>
 		</footer>
 		<script src="/src/app.js" type="module"></script>
 	</body>

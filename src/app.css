@@ -1,0 +1,74 @@
+.windowframe {
+    position: absolute;
+    height: 425px;
+    width: 270px;
+    left: 50%;
+    top: 30%;
+    background-color: #d3cbbe;
+    display: flex;
+    flex-direction: column;
+    outline: 2px solid black;
+}
+.window-header {
+    border-top: 2px solid #adcade;
+    width: 100%;
+    font-size: 14px;
+    height: 24px;
+    background-color: #7c919d;
+    display: flex;
+    align-items: center;
+    color: #ffffff;
+    padding-left: 8px;
+}
+.window-body {
+    padding: 8px;
+}
+.option-group {
+    border: none;
+
+    border-top: 2px dashed #927f72;
+    padding: 8px;
+    margin-bottom: 10px;
+    min-width: 0;
+}
+
+.option-group legend {
+    color: #2c4c91;
+    font-size: 14px;
+}
+.size-option label {
+    display: flex;
+    height: 80%;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 15px;
+}
+.size-option input {
+    border-radius: 4px;
+    font-family: inherit;
+    border: 2px solid black;
+    box-shadow: 0 0 0 2px #ffffff;
+    width: 67%;
+    height: 24px;
+    padding: 2px 4px;
+    color: #000000;
+}
+/* These removes those input field arrow boxes  */
+/* Chrome, Safari, Edge, Opera */
+.size-option input::-webkit-inner-spin-button,
+.size-option input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Firefox */
+.size-option input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+/* Ends =========================== */
+.size-option {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
