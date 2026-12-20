@@ -4,6 +4,16 @@
     font-weight: normal;
     font-style: normal;
 }
+:root {
+    --cursor-default: url("/Cursor.png") 2 2, auto;
+    --cursor-point: url("/pointer.png") 12 2, pointer;
+}
+button {
+    cursor: var(--cursor-point);
+}
+input {
+    cursor: var(--cursor-point);
+}
 * {
     margin: 0;
     padding: 0;
@@ -16,6 +26,7 @@
 
 body {
     position: relative;
+    cursor: var(--cursor-default);
     height: 100%;
     min-height: 100vh;
     display: flex;
@@ -48,7 +59,7 @@ main {
     font-weight: 400;
     color: #000000;
     padding: 0.3rem 0.6rem;
-    cursor: pointer;
+    cursor: var(--cursor-point);
     user-select: none;
 }
 #main-nav button:hover,
@@ -74,6 +85,10 @@ main {
     padding-left: 5px;
 }
 .tab {
+    box-shadow:
+        inset 2px 0 0 #adcade,
+        inset -2px 0 #adcade,
+        inset 0 2px 0 #adcade;
     height: 25px;
     display: flex;
     align-items: center;
@@ -84,7 +99,7 @@ main {
     color: #000000;
     border: 2px solid black;
     border-bottom: none;
-    cursor: pointer;
+    cursor: var(--cursor-point);
 }
 .tab.active {
     position: relative;
@@ -106,7 +121,7 @@ main {
     image-rendering: pixelated;
     background: transparent;
     color: inherit;
-    cursor: pointer;
+    cursor: var(--cursor-point);
     padding: 0 3px;
     margin-left: 32px;
 }
@@ -137,6 +152,7 @@ main {
     width: 1;
 }
 .createButton {
+    white-space: nowrap;
     display: block;
     font-family: inherit;
     color: #655561;
@@ -148,7 +164,7 @@ main {
     font-weight: 300;
     border: none;
     padding: 3px;
-    cursor: pointer;
+    cursor: var(--cursor-point);
 }
 .createButton:hover {
     color: #ffff7d;

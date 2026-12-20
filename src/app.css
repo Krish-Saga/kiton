@@ -1,4 +1,5 @@
 .windowframe {
+    border: none;
     position: absolute;
     height: 450px;
     width: 270px;
