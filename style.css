@@ -67,6 +67,7 @@ main {
     outline: none;
     background-color: #fff0c2;
 }
+
 #main-nav button:active {
     background-color: #7d929e;
     color: #ffffff;

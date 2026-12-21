@@ -190,12 +190,15 @@
     padding: 2px;
 }
 #dropdown-menu {
+    margin: 5px 0;
+    max-height: 550px;
+    height: max-content;
     position: fixed;
-    min-width: 230px;
+    min-width: 250px;
     width: max-content;
     background-color: #d3cbbe;
     border: 2px solid black;
-    padding: 4px;
+    padding: 9px;
     display: none;
     flex-direction: column;
     z-index: 1000;
@@ -210,14 +213,16 @@
     display: flex;
 }
 .navMenu-item {
+    min-height: 9px;
     width: 100%;
-    min-height: 4px;
     border: none;
+    padding: 0 9px;
     background: transparent;
     display: flex;
     align-items: center;
     justify-content: space-between;
     font-family: inherit;
+    gap: 30px;
     color: #000000;
     text-wrap: nowrap;
     text-align: left;
