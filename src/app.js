@@ -52,7 +52,7 @@ function createMenu(menuName) {
     items.forEach((item) => {
         if (item.separator) {
             const separator = document.createElement("div");
-            separator.classList.add("navMenu-seperator");
+            separator.classList.add("navMenu-separator");
             dropmenu.appendChild(separator);
             return;
         }
