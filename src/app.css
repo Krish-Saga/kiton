@@ -229,8 +229,8 @@
     font-size: 14px !important;
 }
 .navMenu-item:disabled {
-    color: #958b80 !important;
-    text-shadow: 1px 1px #ffffff;
+    color: #807c73 !important;
+    text-shadow: 1px 1px 0px #ffffff;
 }
 .navMenu-separator {
     border-top: 2px dashed #958174;
