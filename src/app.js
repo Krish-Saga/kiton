@@ -1,4 +1,6 @@
+import { tabCreate } from "./action.js";
 import { menus } from "./menu-info.js";
+const tabWindow = document.querySelector(".tabWindow");
 const fsOpen = document.getElementById("newFile");
 const wnBtn = document.getElementById("window-button");
 const wnFrame = document.getElementById("newFileDialog");
@@ -6,6 +8,7 @@ const cancelBtn = document.getElementById("cancelBtn");
 const wnHeader = document.getElementById("wnHeader");
 const nav = document.getElementById("main-nav");
 const dropmenu = document.getElementById("dropdown-menu");
+const createBtn = document.getElementById("okieCreate");
 console.log("Dropdown:", dropmenu);
 const menuButtons = document.querySelectorAll("[data-menu]");
 let activeMenuNav = null;
@@ -15,6 +18,10 @@ let offsetX = 0,
     mouseY = 0;
 
 wnBtn.addEventListener("click", () => {
+    wnFrame.close();
+});
+createBtn.addEventListener("click", () => {
+    tabCreate(tabWindow);
     wnFrame.close();
 });
 fsOpen.addEventListener("click", () => {

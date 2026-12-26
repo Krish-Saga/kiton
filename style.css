@@ -100,11 +100,9 @@ main {
     border-bottom: none;
     cursor: var(--cursor-point);
     border-radius: 7px 7px 0 0;
-    border-bottom: 2px solid #7d929e;
 }
 .tab.active {
     box-shadow:
-        1px 0 1px #000000,
         inset 2px 0 0 #adcade,
         inset -2px 0 #adcade,
         inset 0 2px 0 #adcade;
