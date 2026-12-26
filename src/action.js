@@ -1,4 +1,4 @@
-export function tabCreate(tabWindow) {
+export function tabCreate(tabWindow, workspace) {
     const newTab = document.createElement("div");
     const tabName = document.createElement("span");
     tabName.innerHTML = "Sprite-0001";
@@ -13,4 +13,49 @@ export function tabCreate(tabWindow) {
     closeTab.classList.add("close-tab");
     newTab.append(tabName, closeTab);
     tabWindow.appendChild(newTab);
+    tabContent(workspace);
+}
+function tabContent(workspace) {
+    workspace.innerHTML = " ";
+}
+export function createHomeWorkspace(workspace) {
+    const mainHead = document.createElement("div");
+    mainHead.id = "main-head";
+    const logo = document.createElement("img");
+    logo.src = "/kiton/logo.png";
+    logo.id = "logo";
+    logo.alt = "logo-png";
+    const createAction = document.createElement("div");
+    const newFile = document.createElement("button");
+    newFile.id = "newFile";
+    newFile.textContent = "New File...";
+    const openFile = document.createElement("button");
+    openFile.textContent = "Open File...";
+    const recoverFile = document.createElement("button");
+    recoverFile.textContent = "Recover Files...";
+    createAction.classList.add("createAction");
+    createAction.append(newFile, openFile, recoverFile);
+    const btns = createAction.querySelectorAll("button");
+    btns.forEach((btn) => {
+        btn.type = "button";
+        btn.classList.add("createButton");
+    });
+    const mainBody = document.createElement("div");
+    mainBody.id = "main-body";
+    mainBody.innerHTML = `
+					<div id="main-left">
+						<h3 class="info-title">Recent Files:</h3>
+						<div class="info-box"></div>
+
+						<h3 class="info-title">Recent Folders:</h3>
+						<div class="info-box"></div>
+					</div>
+					<div id="main-right">
+						<h3 class="info-title">Latest News:</h3>
+						<div class="info-box-right"></div>
+					</div>
+    `;
+
+    mainHead.append(logo, createAction);
+    workspace.append(mainHead, mainBody);
 }

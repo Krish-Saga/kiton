@@ -1,12 +1,14 @@
-import { tabCreate } from "./action.js";
+import { tabCreate, createHomeWorkspace } from "./action.js";
 import { menus } from "./menu-info.js";
+const allTabs = document.querySelectorAll(".tab");
 const tabWindow = document.querySelector(".tabWindow");
+const workspace = document.querySelector(".workspace");
 const fsOpen = document.getElementById("newFile");
 const wnBtn = document.getElementById("window-button");
 const wnFrame = document.getElementById("newFileDialog");
 const cancelBtn = document.getElementById("cancelBtn");
 const wnHeader = document.getElementById("wnHeader");
-const nav = document.getElementById("main-nav");
+// const nav = document.getElementById("main-nav");
 const dropmenu = document.getElementById("dropdown-menu");
 const createBtn = document.getElementById("okieCreate");
 console.log("Dropdown:", dropmenu);
@@ -16,12 +18,22 @@ let offsetX = 0,
     offsetY = 0,
     mouseX = 0,
     mouseY = 0;
+allTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+        const tabName = tab.dataset.tabName;
+        if (tabName === "home") {
+            workspace.innerHTML = " ";
+            createHomeWorkspace(workspace);
+        }
+    });
+});
 
 wnBtn.addEventListener("click", () => {
     wnFrame.close();
 });
+
 createBtn.addEventListener("click", () => {
-    tabCreate(tabWindow);
+    tabCreate(tabWindow, workspace);
     wnFrame.close();
 });
 fsOpen.addEventListener("click", () => {
