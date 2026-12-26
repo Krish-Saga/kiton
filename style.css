@@ -79,6 +79,7 @@ main {
     display: flex;
 }
 .tabWindow {
+    gap: 4px;
     background-color: #d3cbbe;
     border-bottom: 2px solid black;
     display: flex;
@@ -86,10 +87,7 @@ main {
     padding-left: 5px;
 }
 .tab {
-    box-shadow:
-        inset 2px 0 0 #adcade,
-        inset -2px 0 #adcade,
-        inset 0 2px 0 #adcade;
+    position: relative;
     height: 25px;
     display: flex;
     align-items: center;
@@ -101,15 +99,26 @@ main {
     border: 2px solid black;
     border-bottom: none;
     cursor: var(--cursor-point);
+    border-radius: 7px 7px 0 0;
+    border-bottom: 2px solid #7d929e;
 }
 .tab.active {
-    position: relative;
+    box-shadow:
+        1px 0 1px #000000,
+        inset 2px 0 0 #adcade,
+        inset -2px 0 #adcade,
+        inset 0 2px 0 #adcade;
     z-index: 1;
     background-color: #7d929e;
     color: white;
-    border-radius: 7px 7px 0 0;
-    border-bottom: 2px solid #7d929e;
     margin-bottom: -2px;
+}
+.tab.unactive {
+    box-shadow:
+        inset 2px 0 0 #ffffff,
+        inset -2px 0 #ffffff,
+        inset 0 2px 0 #ffffff;
+    background-color: #c6c6c6;
 }
 .tab-icon {
     width: 0.7rem;
