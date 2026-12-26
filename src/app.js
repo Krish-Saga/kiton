@@ -3,15 +3,13 @@ import { menus } from "./menu-info.js";
 const allTabs = document.querySelectorAll(".tab");
 const tabWindow = document.querySelector(".tabWindow");
 const workspace = document.querySelector(".workspace");
-const fsOpen = document.getElementById("newFile");
-const wnBtn = document.getElementById("window-button");
-const wnFrame = document.getElementById("newFileDialog");
+const wnDialogBtn = document.getElementById("window-button");
+const wnDialogFrame = document.getElementById("newFileDialog");
 const cancelBtn = document.getElementById("cancelBtn");
 const wnHeader = document.getElementById("wnHeader");
 // const nav = document.getElementById("main-nav");
 const dropmenu = document.getElementById("dropdown-menu");
 const createBtn = document.getElementById("okieCreate");
-console.log("Dropdown:", dropmenu);
 const menuButtons = document.querySelectorAll("[data-menu]");
 let activeMenuNav = null;
 let offsetX = 0,
@@ -30,19 +28,28 @@ allTabs.forEach((tab) => {
     });
 });
 
-wnBtn.addEventListener("click", () => {
-    wnFrame.close();
+wnDialogBtn.addEventListener("click", () => {
+    wnDialogFrame.close();
 });
 
 createBtn.addEventListener("click", () => {
     tabCreate(tabWindow, workspace);
-    wnFrame.close();
+    wnDialogFrame.close();
 });
-fsOpen.addEventListener("click", () => {
-    wnFrame.showModal();
+workspace.addEventListener("click", (ev) => {
+    if (ev.target.closest("#newFile")) {
+        wnDialogFrame.showModal();
+    }
+});
+tabWindow.addEventListener("click", (ev) => {
+    if (ev.target.closest(".close-tab")) {
+        console.log("getting here but not far");
+        tabWindow.innerHTML = " ";
+        workspace.innerHTML = " ";
+    }
 });
 cancelBtn.addEventListener("click", () => {
-    wnFrame.close();
+    wnDialogFrame.close();
 });
 
 wnHeader.addEventListener("pointerdown", dragMouseDown);
@@ -60,8 +67,8 @@ function elementDrag(e) {
     offsetY = mouseY - e.clientY;
     mouseX = e.clientX;
     mouseY = e.clientY;
-    wnFrame.style.top = wnFrame.offsetTop - offsetY + "px";
-    wnFrame.style.left = wnFrame.offsetLeft - offsetX + "px";
+    wnDialogFrame.style.top = wnDialogFrame.offsetTop - offsetY + "px";
+    wnDialogFrame.style.left = wnDialogFrame.offsetLeft - offsetX + "px";
 }
 function stopDragElement() {
     document.removeEventListener("pointermove", elementDrag);
