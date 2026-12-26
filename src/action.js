@@ -9,7 +9,8 @@ export function tabCreate(tabWindow, workspace) {
         </svg>
 
     `;
-    newTab.classList.add("tab", "unactive");
+    changeTabLook(tabWindow, newTab);
+    newTab.classList.add("tab");
     closeTab.classList.add("close-tab");
     newTab.append(tabName, closeTab);
     tabWindow.appendChild(newTab);
@@ -58,4 +59,13 @@ export function createHomeWorkspace(workspace) {
 
     mainHead.append(logo, createAction);
     workspace.append(mainHead, mainBody);
+}
+export function changeTabLook(tabWindow, currentTab) {
+    tabWindow.querySelectorAll(".tab").forEach((tab) => {
+        tab.classList.remove("active", "unactive");
+        if (tab !== currentTab) {
+            tab.classList.add("unactive");
+        }
+    });
+    currentTab.classList.add("active");
 }

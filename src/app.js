@@ -1,4 +1,4 @@
-import { tabCreate, createHomeWorkspace } from "./action.js";
+import { changeTabLook, tabCreate, createHomeWorkspace } from "./action.js";
 import { menus } from "./menu-info.js";
 const allTabs = document.querySelectorAll(".tab");
 const tabWindow = document.querySelector(".tabWindow");
@@ -25,6 +25,8 @@ allTabs.forEach((tab) => {
             workspace.innerHTML = " ";
             createHomeWorkspace(workspace);
         }
+
+        changeTabLook(tabWindow, tab);
     });
 });
 
