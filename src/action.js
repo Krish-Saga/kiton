@@ -1,8 +1,8 @@
 import { menus } from "./menu-info.js";
 export function tabCreate(tabWindow, workspace) {
+    const home = true;
     const newTab = document.createElement("div");
     const tabName = document.createElement("span");
-    tabName.innerHTML = "Sprite-0001";
     const closeTab = document.createElement("span");
     closeTab.innerHTML = `
         <svg xmlns="http://w3.org" viewBox="0 0 7 7" width="13" height="11" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
@@ -10,16 +10,57 @@ export function tabCreate(tabWindow, workspace) {
         </svg>
 
     `;
+
     changeTabLook(tabWindow, newTab);
     newTab.classList.add("tab");
     closeTab.classList.add("close-tab");
+    if (home) {
+        const icon = document.createElement("span");
+        icon.classList.add("tab-icon");
+        newTab.dataset.tabName = "home";
+        icon.innerHTML = `
+						<svg xmlns="http://w3.org" viewBox="0 0 16 16" width="16" height="16" fill="#ffffff" shape-rendering="crispEdges" aria-hidden="true">
+							<path d="M7 1h2v1H7V1zM6 2h4v1H6V2zM5 3h6v1H5V3zM4 4h8v1H4V4zM3 5h10v1H3V5zM2 6h12v1H2V6zM3 7h10v7H9v-4H7v4H3V7z"/>
+						</svg>
+        `;
+
+        tabName.innerHTML = "Home";
+        newTab.append(icon, tabName, closeTab);
+        tabWindow.appendChild(newTab);
+        return;
+    }
+    tabContent(workspace);
+
+    tabName.innerHTML = "Sprite-0001";
     newTab.append(tabName, closeTab);
     tabWindow.appendChild(newTab);
-    tabContent(workspace);
 }
 function tabContent(workspace) {
     workspace.innerHTML = " ";
 }
+export function changeTabLook(tabWindow, currentTab) {
+    tabWindow.querySelectorAll(".tab").forEach((tab) => {
+        tab.classList.remove("active", "unactive");
+        if (tab !== currentTab) {
+            tab.classList.add("unactive");
+        }
+    });
+    currentTab.classList.add("active");
+}
+export function EnableMenuItem(menuName, itemLabel) {
+    const menuList = menus[menuName];
+    const item = menuList.find((entry) => entry.label === itemLabel);
+    delete item.disabled;
+}
+export function menuItemAction(dropmenuItem, workspace, tabWindow) {
+    dropmenuItem.forEach((item) => {
+        item.addEventListener("click", () => {
+            createHomeWorkspace(workspace);
+            tabCreate(tabWindow, workspace);
+        });
+    });
+}
+// This function creates the home tab if you deleted or switches to it recreates it cuz it is going to look same everytime lol why saving it recreating is fast
 export function createHomeWorkspace(workspace) {
     const mainHead = document.createElement("div");
     mainHead.id = "main-head";
@@ -61,24 +102,4 @@ export function createHomeWorkspace(workspace) {
     mainHead.append(logo, createAction);
     workspace.append(mainHead, mainBody);
 }
-export function changeTabLook(tabWindow, currentTab) {
-    tabWindow.querySelectorAll(".tab").forEach((tab) => {
-        tab.classList.remove("active", "unactive");
-        if (tab !== currentTab) {
-            tab.classList.add("unactive");
-        }
-    });
-    currentTab.classList.add("active");
-}
-export function EnableMenuItem(menuName, itemLabel) {
-    const menuList = menus[menuName];
-    const item = menuList.find((entry) => entry.label === itemLabel);
-    delete item.disabled;
-}
-export function menuItemAction(dropmenuItem, workspace) {
-    dropmenuItem.forEach((item) => {
-        item.addEventListener("click", () => {
-            createHomeWorkspace(workspace);
-        });
-    });
-}
+// ===========================================================

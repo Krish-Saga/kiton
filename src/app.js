@@ -111,7 +111,7 @@ function createMenu(menuName) {
         dropmenu.appendChild(button);
     });
     const dropmenuItem = dropmenu.querySelectorAll(".navMenu-item");
-    menuItemAction(dropmenuItem, workspace);
+    menuItemAction(dropmenuItem, workspace, tabWindow);
 }
 menuButtons.forEach((mbtn) => {
     mbtn.addEventListener("click", () => {
