@@ -70,11 +70,22 @@ export function EnableMenuItem(menuName, itemLabel) {
 
 // This funcition checks for which menu button is pressed and passes it to other function down there who then decides which button is pressed and what to do
 
-export function menuItemAction(dropmenuItem, workspace, tabWindow, dropmenu) {
+export function menuItemAction(
+    dropmenuItem,
+    workspace,
+    tabWindow,
+    dropmenu,
+    OpenFileDialog,
+) {
     dropmenuItem.forEach((item) => {
         item.addEventListener("click", () => {
             dropmenu.classList.remove("active");
-            menuItemWorkDone(item.textContent, workspace, tabWindow);
+            menuItemWorkDone(
+                item.textContent,
+                workspace,
+                tabWindow,
+                OpenFileDialog,
+            );
         });
     });
 }
@@ -83,13 +94,15 @@ export function menuItemAction(dropmenuItem, workspace, tabWindow, dropmenu) {
 
 // ========= This is the badass guy who gives the duty to other functions it gives them purpose of their life being a button you know it's  cool isn't it ? =======
 
-function menuItemWorkDone(menuItem, workspace, tabWindow) {
+function menuItemWorkDone(menuItem, workspace, tabWindow, OpenFileDialog) {
     if (menuItem === "Home") {
         createHomeWorkspace(workspace);
         tabCreate({ home: true }, tabWindow, workspace);
-    } else if (menuItem === "New...") {
+    } else if (menuItem === "New...Ctrl+N") {
+        OpenFileDialog();
     } else {
         console.log("Adding slowly slowly Action for this menu button");
+        console.log(menuItem);
     }
 }
 

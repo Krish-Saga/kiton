@@ -42,8 +42,15 @@ tabWindow.addEventListener("click", (ev) => {
     const tabName = tab.dataset.tabName;
 
     if (ev.target.closest(".close-tab")) {
+        const nextTab = tab.previousElementSibling || tab.nextElementSibling;
+        if (tab.classList.contains("active")) {
+            if (nextTab) {
+                changeTabLook(tabWindow, nextTab);
+            }
+
+            workspace.innerHTML = " ";
+        }
         tab.remove();
-        workspace.innerHTML = " ";
         if (tabName === "home") {
             EnableMenuItem("view", "Home");
         }
@@ -117,7 +124,9 @@ function createMenu(menuName) {
         dropmenu.appendChild(button);
     });
     const dropmenuItem = dropmenu.querySelectorAll(".navMenu-item");
-    menuItemAction(dropmenuItem, workspace, tabWindow, dropmenu);
+    menuItemAction(dropmenuItem, workspace, tabWindow, dropmenu, () =>
+        wnDialogFrame.showModal(),
+    );
 }
 menuButtons.forEach((mbtn) => {
     mbtn.addEventListener("click", () => {
