@@ -1,4 +1,10 @@
-import { changeTabLook, tabCreate, createHomeWorkspace } from "./action.js";
+import {
+    EnableMenuItem,
+    changeTabLook,
+    tabCreate,
+    createHomeWorkspace,
+    menuItemAction,
+} from "./action.js";
 import { menus } from "./menu-info.js";
 const allTabs = document.querySelectorAll(".tab");
 const tabWindow = document.querySelector(".tabWindow");
@@ -43,9 +49,9 @@ workspace.addEventListener("click", (ev) => {
 });
 tabWindow.addEventListener("click", (ev) => {
     if (ev.target.closest(".close-tab")) {
-        console.log("getting here but not far");
         tabWindow.innerHTML = " ";
         workspace.innerHTML = " ";
+        EnableMenuItem("view", "Home");
     }
 });
 cancelBtn.addEventListener("click", () => {
@@ -104,6 +110,8 @@ function createMenu(menuName) {
         button.disabled = Boolean(item.disabled);
         dropmenu.appendChild(button);
     });
+    const dropmenuItem = dropmenu.querySelectorAll(".navMenu-item");
+    menuItemAction(dropmenuItem, workspace);
 }
 menuButtons.forEach((mbtn) => {
     mbtn.addEventListener("click", () => {

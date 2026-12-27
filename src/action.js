@@ -1,3 +1,4 @@
+import { menus } from "./menu-info.js";
 export function tabCreate(tabWindow, workspace) {
     const newTab = document.createElement("div");
     const tabName = document.createElement("span");
@@ -68,4 +69,16 @@ export function changeTabLook(tabWindow, currentTab) {
         }
     });
     currentTab.classList.add("active");
+}
+export function EnableMenuItem(menuName, itemLabel) {
+    const menuList = menus[menuName];
+    const item = menuList.find((entry) => entry.label === itemLabel);
+    delete item.disabled;
+}
+export function menuItemAction(dropmenuItem, workspace) {
+    dropmenuItem.forEach((item) => {
+        item.addEventListener("click", () => {
+            createHomeWorkspace(workspace);
+        });
+    });
 }
