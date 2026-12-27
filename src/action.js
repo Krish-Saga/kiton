@@ -33,6 +33,8 @@ export function tabCreate({ home = false }, tabWindow, workspace) {
     tabContent(workspace);
 
     tabName.innerHTML = "Sprite-0001";
+
+    newTab.dataset.tabName = "Sprite-0001";
     newTab.append(tabName, closeTab);
     tabWindow.appendChild(newTab);
 }
@@ -85,6 +87,7 @@ function menuItemWorkDone(menuItem, workspace, tabWindow) {
     if (menuItem === "Home") {
         createHomeWorkspace(workspace);
         tabCreate({ home: true }, tabWindow, workspace);
+    } else if (menuItem === "New...") {
     } else {
         console.log("Adding slowly slowly Action for this menu button");
     }

@@ -6,7 +6,6 @@ import {
     menuItemAction,
 } from "./action.js";
 import { menus } from "./menu-info.js";
-const allTabs = document.querySelectorAll(".tab");
 const tabWindow = document.querySelector(".tabWindow");
 const workspace = document.querySelector(".workspace");
 const wnDialogBtn = document.getElementById("window-button");
@@ -22,17 +21,6 @@ let offsetX = 0,
     offsetY = 0,
     mouseX = 0,
     mouseY = 0;
-allTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-        const tabName = tab.dataset.tabName;
-        if (tabName === "home") {
-            workspace.innerHTML = " ";
-            createHomeWorkspace(workspace);
-        }
-
-        changeTabLook(tabWindow, tab);
-    });
-});
 
 wnDialogBtn.addEventListener("click", () => {
     wnDialogFrame.close();
@@ -48,11 +36,29 @@ workspace.addEventListener("click", (ev) => {
     }
 });
 tabWindow.addEventListener("click", (ev) => {
+    const tab = ev.target.closest(".tab");
+    if (!tab) return; // checks if tab is there  on click and not other thing of body
+
+    const tabName = tab.dataset.tabName;
+
     if (ev.target.closest(".close-tab")) {
-        tabWindow.innerHTML = " ";
+        tab.remove();
         workspace.innerHTML = " ";
-        EnableMenuItem("view", "Home");
+        if (tabName === "home") {
+            EnableMenuItem("view", "Home");
+        }
+        return;
     }
+    if (tabName === "home") {
+        console.log("clicking dude");
+        workspace.innerHTML = " ";
+        createHomeWorkspace(workspace);
+    } else {
+        workspace.innerHTML = " ";
+        console.log("here too");
+    }
+
+    changeTabLook(tabWindow, tab);
 });
 cancelBtn.addEventListener("click", () => {
     wnDialogFrame.close();
