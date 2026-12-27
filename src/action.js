@@ -1,4 +1,7 @@
 import { menus } from "./menu-info.js";
+
+// ============ This function creates tab  ==============
+
 export function tabCreate({ home = false }, tabWindow, workspace) {
     const newTab = document.createElement("div");
     const tabName = document.createElement("span");
@@ -33,9 +36,17 @@ export function tabCreate({ home = false }, tabWindow, workspace) {
     newTab.append(tabName, closeTab);
     tabWindow.appendChild(newTab);
 }
+
+// ====================== ENDS ==================
+
+// This function is temporary to add content on sprite sheet lol
+
 function tabContent(workspace) {
     workspace.innerHTML = " ";
 }
+// ============== ENDS =============================
+
+// ========== This function changes Tab color and active unactive status =========
 export function changeTabLook(tabWindow, currentTab) {
     tabWindow.querySelectorAll(".tab").forEach((tab) => {
         tab.classList.remove("active", "unactive");
@@ -45,12 +56,18 @@ export function changeTabLook(tabWindow, currentTab) {
     });
     currentTab.classList.add("active");
 }
+// ================== ENDS ===============================
+
+// ================ This function makes disabled nav item enabled such a sweet guy ==================
 export function EnableMenuItem(menuName, itemLabel) {
     const menuList = menus[menuName];
     const item = menuList.find((entry) => entry.label === itemLabel);
     delete item.disabled;
 }
-// This funcition checks for which menu button is pressed
+// ================= ENDS ================================
+
+// This funcition checks for which menu button is pressed and passes it to other function down there who then decides which button is pressed and what to do
+
 export function menuItemAction(dropmenuItem, workspace, tabWindow, dropmenu) {
     dropmenuItem.forEach((item) => {
         item.addEventListener("click", () => {
@@ -59,7 +76,11 @@ export function menuItemAction(dropmenuItem, workspace, tabWindow, dropmenu) {
         });
     });
 }
+
 // ========================== ENDS ============================
+
+// ========= This is the badass guy who gives the duty to other functions it gives them purpose of their life being a button you know it's  cool isn't it ? =======
+
 function menuItemWorkDone(menuItem, workspace, tabWindow) {
     if (menuItem === "Home") {
         createHomeWorkspace(workspace);
@@ -68,7 +89,11 @@ function menuItemWorkDone(menuItem, workspace, tabWindow) {
         console.log("Adding slowly slowly Action for this menu button");
     }
 }
-// This function creates the home tab if you deleted or switches to it recreates it cuz it is going to look same everytime lol why saving it recreating is fast
+
+// =============== ENDS ================================
+
+// This function creates the  actual home workspace  if you deleted or switches to it. It  recreates it cuz it is going to look same everytime lol why saving it when recreating is fast
+
 export function createHomeWorkspace(workspace) {
     const mainHead = document.createElement("div");
     mainHead.id = "main-head";
@@ -110,4 +135,4 @@ export function createHomeWorkspace(workspace) {
     mainHead.append(logo, createAction);
     workspace.append(mainHead, mainBody);
 }
-// ===========================================================
+// ========================= ENDS ==================================
