@@ -1,6 +1,5 @@
 import { menus } from "./menu-info.js";
-export function tabCreate(tabWindow, workspace) {
-    const home = true;
+export function tabCreate({ home = false }, tabWindow, workspace) {
     const newTab = document.createElement("div");
     const tabName = document.createElement("span");
     const closeTab = document.createElement("span");
@@ -9,8 +8,9 @@ export function tabCreate(tabWindow, workspace) {
             <path d="M0 0h1v1H0V0zm6 0h1v1H6V0zM1 1h1v1H1V1zm4 0h1v1H5V1zM2 2h1v1H2V2zm2 0h1v1H4V2zM3 3h1v1H3V3zM2 4h1v1H2V4zm2 0h1v1H4V4zM1 5h1v1H1V5zm4 0h1v1H5V5zM0 6h1v1H0V6zm6 0h1v1H6V6z"/>
         </svg>
     `;
-    changeTabLook(tabWindow, newTab);
+
     newTab.classList.add("tab");
+    changeTabLook(tabWindow, newTab);
     closeTab.classList.add("close-tab");
     if (home) {
         const icon = document.createElement("span");
@@ -51,9 +51,10 @@ export function EnableMenuItem(menuName, itemLabel) {
     delete item.disabled;
 }
 // This funcition checks for which menu button is pressed
-export function menuItemAction(dropmenuItem, workspace, tabWindow) {
+export function menuItemAction(dropmenuItem, workspace, tabWindow, dropmenu) {
     dropmenuItem.forEach((item) => {
         item.addEventListener("click", () => {
+            dropmenu.classList.remove("active");
             menuItemWorkDone(item.textContent, workspace, tabWindow);
         });
     });
@@ -62,7 +63,7 @@ export function menuItemAction(dropmenuItem, workspace, tabWindow) {
 function menuItemWorkDone(menuItem, workspace, tabWindow) {
     if (menuItem === "Home") {
         createHomeWorkspace(workspace);
-        tabCreate(tabWindow, workspace);
+        tabCreate({ home: true }, tabWindow, workspace);
     } else {
         console.log("Adding slowly slowly Action for this menu button");
     }

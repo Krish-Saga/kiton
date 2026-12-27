@@ -39,7 +39,7 @@ wnDialogBtn.addEventListener("click", () => {
 });
 
 createBtn.addEventListener("click", () => {
-    tabCreate(tabWindow, workspace);
+    tabCreate({ home: false }, tabWindow, workspace);
     wnDialogFrame.close();
 });
 workspace.addEventListener("click", (ev) => {
@@ -111,7 +111,7 @@ function createMenu(menuName) {
         dropmenu.appendChild(button);
     });
     const dropmenuItem = dropmenu.querySelectorAll(".navMenu-item");
-    menuItemAction(dropmenuItem, workspace, tabWindow);
+    menuItemAction(dropmenuItem, workspace, tabWindow, dropmenu);
 }
 menuButtons.forEach((mbtn) => {
     mbtn.addEventListener("click", () => {
