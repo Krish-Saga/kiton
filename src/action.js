@@ -8,9 +8,7 @@ export function tabCreate(tabWindow, workspace) {
         <svg xmlns="http://w3.org" viewBox="0 0 7 7" width="13" height="11" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
             <path d="M0 0h1v1H0V0zm6 0h1v1H6V0zM1 1h1v1H1V1zm4 0h1v1H5V1zM2 2h1v1H2V2zm2 0h1v1H4V2zM3 3h1v1H3V3zM2 4h1v1H2V4zm2 0h1v1H4V4zM1 5h1v1H1V5zm4 0h1v1H5V5zM0 6h1v1H0V6zm6 0h1v1H6V6z"/>
         </svg>
-
     `;
-
     changeTabLook(tabWindow, newTab);
     newTab.classList.add("tab");
     closeTab.classList.add("close-tab");
@@ -52,13 +50,22 @@ export function EnableMenuItem(menuName, itemLabel) {
     const item = menuList.find((entry) => entry.label === itemLabel);
     delete item.disabled;
 }
+// This funcition checks for which menu button is pressed
 export function menuItemAction(dropmenuItem, workspace, tabWindow) {
     dropmenuItem.forEach((item) => {
         item.addEventListener("click", () => {
-            createHomeWorkspace(workspace);
-            tabCreate(tabWindow, workspace);
+            menuItemWorkDone(item.textContent, workspace, tabWindow);
         });
     });
+}
+// ========================== ENDS ============================
+function menuItemWorkDone(menuItem, workspace, tabWindow) {
+    if (menuItem === "Home") {
+        createHomeWorkspace(workspace);
+        tabCreate(tabWindow, workspace);
+    } else {
+        console.log("Adding slowly slowly Action for this menu button");
+    }
 }
 // This function creates the home tab if you deleted or switches to it recreates it cuz it is going to look same everytime lol why saving it recreating is fast
 export function createHomeWorkspace(workspace) {
