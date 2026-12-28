@@ -161,17 +161,17 @@ export function createSpriteSheet(mainElement) {
 			<div id="left-section">
 				<div id="left-nav">
 					<span class="topBtns">
-						<img src="/lock.png" alt="lock.png">
+						<img src="/kiton/lock.png" alt="lock.png">
 					</span>
 					<span class="topBtns">
-						<img src="/download.png" alt="lock.png">
+						<img src="/kiton/download.png" alt="lock.png">
 					</span>
 					<span class="topBtns">
-						<img src="/square.png" alt="lock.png">
+						<img src="/kiton/square.png" alt="lock.png">
 					</span>
 					<span class="topBtns">
 
-						<img src="/menu.png" alt="lock.png">
+						<img src="/kiton/menu.png" alt="lock.png">
 					</span>
 				</div>
 			</div>
