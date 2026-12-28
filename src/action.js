@@ -2,7 +2,7 @@ import { menus } from "./menu-info.js";
 
 // ============ This function creates tab  ==============
 
-export function tabCreate({ home = false }, tabWindow, workspace, mainElement) {
+export function tabCreate({ home = false }, tabWindow, mainElement) {
     const newTab = document.createElement("div");
     const tabName = document.createElement("span");
     const closeTab = document.createElement("span");
@@ -43,9 +43,6 @@ export function tabCreate({ home = false }, tabWindow, workspace, mainElement) {
 
 // This function is temporary to add content on sprite sheet lol
 
-function tabContent(workspace) {
-    workspace.innerHTML = " ";
-}
 // ============== ENDS =============================
 
 // ========== This function changes Tab color and active unactive status =========
@@ -72,7 +69,6 @@ export function toggleMenuItem({ disabled }, menuName, itemLabel) {
 
 export function menuItemAction(
     dropmenuItem,
-    workspace,
     tabWindow,
     dropmenu,
     OpenFileDialog,
@@ -83,7 +79,6 @@ export function menuItemAction(
             dropmenu.classList.remove("active");
             menuItemWorkDone(
                 item.textContent,
-                workspace,
                 tabWindow,
                 OpenFileDialog,
                 mainElement,
@@ -95,17 +90,10 @@ export function menuItemAction(
 // ========================== ENDS ============================
 
 // ========= This is the badass guy who gives the duty to other functions it gives them purpose of their life being a button you know it's  cool isn't it ? =======
-
-function menuItemWorkDone(
-    menuItem,
-    workspace,
-    tabWindow,
-    OpenFileDialog,
-    mainElement,
-) {
+function menuItemWorkDone(menuItem, tabWindow, OpenFileDialog, mainElement) {
     if (menuItem === "Home") {
-        createHomeWorkspace(workspace);
-        tabCreate({ home: true }, tabWindow, workspace, mainElement);
+        createHomeWorkspace(mainElement);
+        tabCreate({ home: true }, tabWindow, mainElement);
         toggleMenuItem({ disabled: true }, "view", "Home");
     } else if (menuItem === "New...Ctrl+N") {
         OpenFileDialog();
@@ -119,7 +107,9 @@ function menuItemWorkDone(
 
 // This function creates the  actual home workspace  if you deleted or switches to it. It  recreates it cuz it is going to look same everytime lol why saving it when recreating is fast
 
-export function createHomeWorkspace(workspace) {
+export function createHomeWorkspace(mainElement) {
+    const workspace = document.createElement("div");
+    workspace.classList.add("workspace");
     const mainHead = document.createElement("div");
     mainHead.id = "main-head";
     const logo = document.createElement("img");
@@ -159,6 +149,7 @@ export function createHomeWorkspace(workspace) {
 
     mainHead.append(logo, createAction);
     workspace.append(mainHead, mainBody);
+    mainElement.append(workspace);
 }
 // ========================= ENDS ==================================
 // THis function creates new sprite sheets
