@@ -61,10 +61,10 @@ export function changeTabLook(tabWindow, currentTab) {
 // ================== ENDS ===============================
 
 // ================ This function makes disabled nav item enabled such a sweet guy ==================
-export function EnableMenuItem(menuName, itemLabel) {
+export function toggleMenuItem({ disabled }, menuName, itemLabel) {
     const menuList = menus[menuName];
     const item = menuList.find((entry) => entry.label === itemLabel);
-    delete item.disabled;
+    item.disabled = disabled;
 }
 // ================= ENDS ================================
 
@@ -98,6 +98,7 @@ function menuItemWorkDone(menuItem, workspace, tabWindow, OpenFileDialog) {
     if (menuItem === "Home") {
         createHomeWorkspace(workspace);
         tabCreate({ home: true }, tabWindow, workspace);
+        toggleMenuItem({ disabled: true }, "view", "Home");
     } else if (menuItem === "New...Ctrl+N") {
         OpenFileDialog();
     } else {

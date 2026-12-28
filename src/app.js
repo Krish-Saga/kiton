@@ -1,12 +1,14 @@
 import {
-    EnableMenuItem,
+    toggleMenuItem,
     changeTabLook,
     tabCreate,
     createHomeWorkspace,
     menuItemAction,
 } from "./action.js";
 import { menus } from "./menu-info.js";
+
 const tabWindow = document.querySelector(".tabWindow");
+const colorOptions = document.querySelectorAll("#color-options > span");
 const workspace = document.querySelector(".workspace");
 const wnDialogBtn = document.getElementById("window-button");
 const wnDialogFrame = document.getElementById("newFileDialog");
@@ -16,6 +18,7 @@ const wnHeader = document.getElementById("wnHeader");
 const dropmenu = document.getElementById("dropdown-menu");
 const createBtn = document.getElementById("okieCreate");
 const menuButtons = document.querySelectorAll("[data-menu]");
+const backOptions = document.querySelectorAll("#back-options > span");
 let activeMenuNav = null;
 let offsetX = 0,
     offsetY = 0,
@@ -24,6 +27,23 @@ let offsetX = 0,
 
 wnDialogBtn.addEventListener("click", () => {
     wnDialogFrame.close();
+});
+colorOptions.forEach((option) => {
+    option.addEventListener("click", () => {
+        colorOptions.forEach((item) => {
+            item.classList.remove("color-mode-active");
+        });
+        option.classList.add("color-mode-active");
+    });
+});
+
+backOptions.forEach((option) => {
+    option.addEventListener("click", () => {
+        backOptions.forEach((item) => {
+            item.classList.remove("back-mode-active");
+        });
+        option.classList.add("back-mode-active");
+    });
 });
 
 createBtn.addEventListener("click", () => {
@@ -52,7 +72,7 @@ tabWindow.addEventListener("click", (ev) => {
         }
         tab.remove();
         if (tabName === "home") {
-            EnableMenuItem("view", "Home");
+            toggleMenuItem({ disabled: false }, "view", "Home");
         }
         return;
     }

@@ -13,8 +13,6 @@ export const menus = {
         { label: "Import", submenu: true },
         { separator: true },
         { label: "Scripts", submenu: true },
-        { separator: true },
-        { label: "Exit", shortcut: "Ctrl+Q" },
     ],
     edit: [
         { label: "Undo", shortcut: "Ctrl+Z", disabled: true },
