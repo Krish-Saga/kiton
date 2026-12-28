@@ -2,7 +2,7 @@ import { menus } from "./menu-info.js";
 
 // ============ This function creates tab  ==============
 
-export function tabCreate({ home = false }, tabWindow, workspace) {
+export function tabCreate({ home = false }, tabWindow, workspace, mainElement) {
     const newTab = document.createElement("div");
     const tabName = document.createElement("span");
     const closeTab = document.createElement("span");
@@ -20,9 +20,9 @@ export function tabCreate({ home = false }, tabWindow, workspace) {
         icon.classList.add("tab-icon");
         newTab.dataset.tabName = "home";
         icon.innerHTML = `
-						<svg xmlns="http://w3.org" viewBox="0 0 16 16" width="16" height="16" fill="#ffffff" shape-rendering="crispEdges" aria-hidden="true">
-							<path d="M7 1h2v1H7V1zM6 2h4v1H6V2zM5 3h6v1H5V3zM4 4h8v1H4V4zM3 5h10v1H3V5zM2 6h12v1H2V6zM3 7h10v7H9v-4H7v4H3V7z"/>
-						</svg>
+                        <svg xmlns="http://w3.org" viewBox="0 0 16 16" width="16" height="16" fill="#ffffff" shape-rendering="crispEdges" aria-hidden="true">
+                            <path d="M7 1h2v1H7V1zM6 2h4v1H6V2zM5 3h6v1H5V3zM4 4h8v1H4V4zM3 5h10v1H3V5zM2 6h12v1H2V6zM3 7h10v7H9v-4H7v4H3V7z"/>
+                        </svg>
         `;
 
         tabName.innerHTML = "Home";
@@ -30,7 +30,7 @@ export function tabCreate({ home = false }, tabWindow, workspace) {
         tabWindow.appendChild(newTab);
         return;
     }
-    tabContent(workspace);
+    createSpriteSheet(mainElement);
 
     tabName.innerHTML = "Sprite-0001";
 
@@ -76,6 +76,7 @@ export function menuItemAction(
     tabWindow,
     dropmenu,
     OpenFileDialog,
+    mainElement,
 ) {
     dropmenuItem.forEach((item) => {
         item.addEventListener("click", () => {
@@ -85,6 +86,7 @@ export function menuItemAction(
                 workspace,
                 tabWindow,
                 OpenFileDialog,
+                mainElement,
             );
         });
     });
@@ -94,10 +96,16 @@ export function menuItemAction(
 
 // ========= This is the badass guy who gives the duty to other functions it gives them purpose of their life being a button you know it's  cool isn't it ? =======
 
-function menuItemWorkDone(menuItem, workspace, tabWindow, OpenFileDialog) {
+function menuItemWorkDone(
+    menuItem,
+    workspace,
+    tabWindow,
+    OpenFileDialog,
+    mainElement,
+) {
     if (menuItem === "Home") {
         createHomeWorkspace(workspace);
-        tabCreate({ home: true }, tabWindow, workspace);
+        tabCreate({ home: true }, tabWindow, workspace, mainElement);
         toggleMenuItem({ disabled: true }, "view", "Home");
     } else if (menuItem === "New...Ctrl+N") {
         OpenFileDialog();
@@ -136,20 +144,48 @@ export function createHomeWorkspace(workspace) {
     const mainBody = document.createElement("div");
     mainBody.id = "main-body";
     mainBody.innerHTML = `
-					<div id="main-left">
-						<h3 class="info-title">Recent Files:</h3>
-						<div class="info-box"></div>
+                    <div id="main-left">
+                        <h3 class="info-title">Recent Files:</h3>
+                        <div class="info-box"></div>
 
-						<h3 class="info-title">Recent Folders:</h3>
-						<div class="info-box"></div>
-					</div>
-					<div id="main-right">
-						<h3 class="info-title">Latest News:</h3>
-						<div class="info-box-right"></div>
-					</div>
+                        <h3 class="info-title">Recent Folders:</h3>
+                        <div class="info-box"></div>
+                    </div>
+                    <div id="main-right">
+                        <h3 class="info-title">Latest News:</h3>
+                        <div class="info-box-right"></div>
+                    </div>
     `;
 
     mainHead.append(logo, createAction);
     workspace.append(mainHead, mainBody);
 }
 // ========================= ENDS ==================================
+// THis function creates new sprite sheets
+export function createSpriteSheet(mainElement) {
+    console.log("I'm getting here");
+    mainElement.innerHTML = `
+
+		<div class="sprite">
+			<div id="left-section">
+				<div id="left-nav">
+					<span class="topBtns">
+						<img src="/kiton/lock.png" alt="lock.png">
+					</span>
+					<span class="topBtns">
+						<img src="/kiton/download.png" alt="lock.png">
+					</span>
+					<span class="topBtns">
+						<img src="/kiton/square.png" alt="lock.png">
+					</span>
+					<span class="topBtns">
+
+						<img src="/kiton/menu.png" alt="lock.png">
+					</span>
+				</div>
+			</div>
+			<div id="right-section">
+			</div>
+		</div>
+    `;
+}

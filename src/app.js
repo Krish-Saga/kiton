@@ -8,6 +8,7 @@ import {
 import { menus } from "./menu-info.js";
 
 const tabWindow = document.querySelector(".tabWindow");
+const mainElement = document.querySelector("main");
 const colorOptions = document.querySelectorAll("#color-options > span");
 const workspace = document.querySelector(".workspace");
 const wnDialogBtn = document.getElementById("window-button");
@@ -47,7 +48,7 @@ backOptions.forEach((option) => {
 });
 
 createBtn.addEventListener("click", () => {
-    tabCreate({ home: false }, tabWindow, workspace);
+    tabCreate({ home: false }, tabWindow, workspace, mainElement);
     wnDialogFrame.close();
 });
 workspace.addEventListener("click", (ev) => {
@@ -144,8 +145,13 @@ function createMenu(menuName) {
         dropmenu.appendChild(button);
     });
     const dropmenuItem = dropmenu.querySelectorAll(".navMenu-item");
-    menuItemAction(dropmenuItem, workspace, tabWindow, dropmenu, () =>
-        wnDialogFrame.showModal(),
+    menuItemAction(
+        dropmenuItem,
+        workspace,
+        tabWindow,
+        dropmenu,
+        () => wnDialogFrame.showModal(),
+        mainElement,
     );
 }
 menuButtons.forEach((mbtn) => {

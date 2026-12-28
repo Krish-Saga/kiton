@@ -1,3 +1,44 @@
+#left-section {
+    width: 30%;
+    height: 100%;
+    border: 2px solid black;
+}
+#right-section {
+    width: 70%;
+    height: 100%;
+    border: 2px solid black;
+}
+.topBtns {
+    border: 2px solid black;
+    height: 27px;
+    width: 29px;
+    background-color: #c6c6c6;
+    image-rendering: pixelated;
+    padding: 2px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow:
+        inset 2px 2px 0 #ffffff,
+        inset 0 -2px 0 #c6c6c6;
+}
+.topBtns img {
+    height: 60%;
+    width: 50%;
+}
+
+#left-nav {
+    gap: 2px;
+    display: flex;
+}
+.sprite {
+    height: inherit;
+    width: inherit;
+    display: flex;
+    border: 2px solid black;
+    padding: 10px;
+    gap: 15px;
+}
 .windowframe {
     border: none;
     position: absolute;
