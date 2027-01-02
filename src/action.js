@@ -108,6 +108,7 @@ function menuItemWorkDone(menuItem, tabWindow, OpenFileDialog, mainElement) {
 // This function creates the  actual home workspace  if you deleted or switches to it. It  recreates it cuz it is going to look same everytime lol why saving it when recreating is fast
 
 export function createHomeWorkspace(mainElement) {
+    mainElement.innerHTML = "";
     const workspace = document.createElement("div");
     workspace.classList.add("workspace");
     const mainHead = document.createElement("div");
@@ -149,6 +150,7 @@ export function createHomeWorkspace(mainElement) {
 
     mainHead.append(logo, createAction);
     workspace.append(mainHead, mainBody);
+    console.log(mainElement);
     mainElement.append(workspace);
 }
 // ========================= ENDS ==================================

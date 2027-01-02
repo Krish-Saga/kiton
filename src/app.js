@@ -48,7 +48,7 @@ backOptions.forEach((option) => {
 });
 
 createBtn.addEventListener("click", () => {
-    tabCreate({ home: false }, tabWindow, workspace, mainElement);
+    tabCreate({ home: false }, tabWindow, mainElement);
     wnDialogFrame.close();
 });
 workspace.addEventListener("click", (ev) => {
@@ -79,8 +79,8 @@ tabWindow.addEventListener("click", (ev) => {
     }
     if (tabName === "home") {
         console.log("clicking dude");
-        workspace.innerHTML = " ";
-        createHomeWorkspace(workspace);
+        mainElement.innerHTML = " ";
+        createHomeWorkspace(mainElement);
     } else {
         workspace.innerHTML = " ";
         console.log("here too");
@@ -147,7 +147,6 @@ function createMenu(menuName) {
     const dropmenuItem = dropmenu.querySelectorAll(".navMenu-item");
     menuItemAction(
         dropmenuItem,
-        workspace,
         tabWindow,
         dropmenu,
         () => wnDialogFrame.showModal(),
@@ -169,12 +168,13 @@ menuButtons.forEach((mbtn) => {
         dropmenu.style.left = navMenuRect.left + "px";
         dropmenu.classList.add("active");
         activeMenuNav = menuName; // This is for that if condition to check the menu name on click
-        document.addEventListener("click", (ev) => {
-            if (dropmenu.contains(ev.target)) return;
-            if (ev.target.closest("[data-menu]")) return;
-            dropmenu.classList.remove("active");
-            activeMenuNav = null;
-        });
+    });
+
+    document.addEventListener("click", (ev) => {
+        if (dropmenu.contains(ev.target)) return;
+        if (ev.target.closest("[data-menu]")) return;
+        dropmenu.classList.remove("active");
+        activeMenuNav = null;
     });
 });
 
